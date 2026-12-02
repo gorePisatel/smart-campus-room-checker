@@ -1,0 +1,34 @@
+name: CI
+
+# Runs the same checks that AGENTS.md requires before a change is accepted.
+# It only verifies. It has no secrets, no deploy step and read-only permissions.
+on:
+  push:
+    branches: [main, practice-10]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Runtime dependency audit
+        run: npm audit --omit=dev
