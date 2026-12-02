@@ -45,7 +45,7 @@ export function intervalLabel(start: number, end: number): string {
   return `${minutesToTimeLabel(start)}–${minutesToTimeLabel(end)}`;
 }
 
-function reasonMessage(reason: UnavailableReason, room: Room, now: number): string {
+function reasonMessage(reason: UnavailableReason, room: Room, now: number, durationMinutes: number): string {
   switch (reason.code) {
     case "invalid-time":
       return "Enter valid start and end times.";
@@ -56,7 +56,7 @@ function reasonMessage(reason: UnavailableReason, room: Room, now: number): stri
     case "not-after-now":
       return `The start time must be later than the demo current time (${minutesToTimeLabel(now)}).`;
     case "too-long":
-      return `A booking can last at most ${MAX_DURATION} minutes.`;
+      return `Duration must be between 1 and ${MAX_DURATION} minutes. You entered ${durationMinutes} minutes.`;
     case "blocked":
       return `${room.name} is blocked and cannot be booked.`;
     case "invalid-booking":
@@ -117,7 +117,7 @@ export function decideAvailability({
         reasonCode: "none",
         text: `${room.name} is available ${intervalLabel(start, end)}.`,
       }
-    : refuse(reason.code, reasonMessage(reason, room, now));
+    : refuse(reason.code, reasonMessage(reason, room, now, end - start));
 }
 
 export function toAvailabilityResult(decision: AvailabilityDecision): AvailabilityResult {
