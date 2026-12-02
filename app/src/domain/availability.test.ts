@@ -72,7 +72,7 @@ describe("checkAvailability — decision shown on the page (AC5, AC6)", () => {
     [
       "lasts 121 minutes (AC2)",
       { startTime: "12:00", endTime: "14:01" },
-      "A booking can last at most 120 minutes.",
+      "Duration must be between 1 and 120 minutes. You entered 121 minutes.",
     ],
     ["room is blocked (AC3)", { blocked: true }, "Room A is blocked and cannot be booked."],
     [

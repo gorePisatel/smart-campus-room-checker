@@ -69,6 +69,17 @@ describe("UI behaviour (integration through the rendered page)", () => {
     expect(screen.getByText("Lab C303 is blocked and cannot be booked.")).toBeTruthy();
   });
 
+  it("Issue #2 (AC6-ui): a 121-minute request shows the new duration message", () => {
+    render(<App />);
+    chooseRoom("Room B202");
+    setTimes("14:00", "16:01");
+    fireEvent.click(checkButton());
+    expect(screen.getByText("Unavailable")).toBeTruthy();
+    expect(
+      screen.getByText("Duration must be between 1 and 120 minutes. You entered 121 minutes.")
+    ).toBeTruthy();
+  });
+
   it("changing the time clears the old result instead of showing a stale one", () => {
     render(<App />);
     fireEvent.click(checkButton());
